@@ -401,7 +401,7 @@ function initFeatures({ $, all, icon, modal, dialog, go }) {
 }
 
 // Jede Ansicht hat eine eigene Adresse. Der Kalender behält die Auswahl beim Wechsel.
-function initSite({ $, all, icon, embedded, menu, policy, euro }) {
+function initSite({ $, all, icon, embedded, menu, policy, euro, stopMedia }) {
   const page = $('#start').closest('#w1-preview') || document
   const preview = page !== document
   const header = $('#start')
@@ -414,8 +414,26 @@ function initSite({ $, all, icon, embedded, menu, policy, euro }) {
     faq: 'Anfahrt & FAQ',
     buchen: 'Court buchen',
   }
-  const compact = { runden: 'padel', fragen: 'faq', entdecken: 'start', buchung: 'buchen' }
-  const desired = () => (preview ? 'start' : location.hash.slice(1))
+  const compact = {
+    runden: 'padel',
+    fragen: 'faq',
+    entdecken: 'start',
+    film: 'start',
+    baustelle: 'geschichte',
+    spielvideos: 'padel',
+  }
+  const staticSite = header.hasAttribute('data-static')
+  const desired = () => {
+    if (preview) return 'start'
+    if (location.hash) return location.hash.slice(1)
+    if (!staticSite) return 'start'
+    const slug = location.pathname
+      .split('/')
+      .pop()
+      .replace(/\.html$/, '')
+    return Object.hasOwn(labels, slug) ? slug : 'start'
+  }
+  const keyOf = (link) => link.dataset.route || link.getAttribute('href').slice(1)
   const links = all('#nav a, .book-link')
   const sections = all('[data-view]')
   for (const img of all('[data-copy]')) {
@@ -426,10 +444,20 @@ function initSite({ $, all, icon, embedded, menu, policy, euro }) {
     const sub = Object.hasOwn(compact, key)
     const target = key.startsWith('buchung=') ? 'buchen' : sub ? compact[key] : key
     const name = embedded ? 'buchen' : Object.hasOwn(labels, target) ? target : 'start'
+    stopMedia(key)
     header.classList.toggle('inside', name !== 'start')
     for (const block of sections) block.hidden = block.dataset.view !== name
+    for (const heading of all('main [aria-level="1"]')) {
+      heading.removeAttribute('role')
+      heading.removeAttribute('aria-level')
+    }
+    const mainTitle = name === 'buchen' ? $('#bookTitle') : name === 'start' ? $('h1') : $('#' + name + ' h2')
+    if (name !== 'start') {
+      mainTitle.setAttribute('role', 'heading')
+      mainTitle.setAttribute('aria-level', '1')
+    }
     for (const link of links) {
-      if (link.getAttribute('href') === '#' + name) link.setAttribute('aria-current', 'page')
+      if (keyOf(link) === name) link.setAttribute('aria-current', 'page')
       else link.removeAttribute('aria-current')
     }
     menu(false)
@@ -438,7 +466,7 @@ function initSite({ $, all, icon, embedded, menu, policy, euro }) {
       $('#nav').scrollLeft += tab.getBoundingClientRect().left - $('#nav').getBoundingClientRect().left - 16
     }
     if (!preview) document.title = labels[name] + ' · W1 Padel'
-    const anchor = sub && !embedded && key !== 'buchung' ? $('#' + key) : header
+    const anchor = sub && !embedded ? $('#' + key) : header
     if (scroll) {
       anchor.scrollIntoView({ block: 'start', behavior: 'instant' })
       const first =
@@ -458,7 +486,10 @@ function initSite({ $, all, icon, embedded, menu, policy, euro }) {
   function go(key) {
     if (!preview && !embedded && desired() !== key) {
       try {
-        history.pushState(null, '', '#' + key)
+        const slug = compact[key] || key
+        const file = (slug === 'start' ? 'index' : slug) + '.html'
+        const url = staticSite ? file + (compact[key] ? '#' + key : '') : '#' + key
+        history.pushState(null, '', url)
       } catch {
         location.hash = key
       }
@@ -466,7 +497,7 @@ function initSite({ $, all, icon, embedded, menu, policy, euro }) {
     visit(key)
   }
   page.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href^="#"]')
+    const link = event.target.closest('a[data-route], a[href^="#"]')
     if (
       !link ||
       event.defaultPrevented ||
@@ -477,7 +508,7 @@ function initSite({ $, all, icon, embedded, menu, policy, euro }) {
       event.button > 0
     )
       return
-    const id = link.getAttribute('href').slice(1)
+    const id = keyOf(link)
     if (!Object.hasOwn(labels, id) && !Object.hasOwn(compact, id)) return
     event.preventDefault()
     if (link.dataset.book) $('[data-duration="' + link.dataset.book + '"]').click()
@@ -493,7 +524,7 @@ function initSite({ $, all, icon, embedded, menu, policy, euro }) {
     window.addEventListener(
       'load',
       () => {
-        if (desired() && !desired().startsWith('buchung=')) visit(desired())
+        if (location.hash && !desired().startsWith('buchung=')) visit(desired())
       },
       { once: true },
     )
@@ -634,6 +665,287 @@ function initSite({ $, all, icon, embedded, menu, policy, euro }) {
   return { go, updatePrices }
 }
 
+// Externe Medien werden erst nach dem jeweiligen Klick eingebunden.
+function initMedia({ $, all, icon, modal, dialog }) {
+  // Öffentliche Originalbeiträge des W1-Profils. Keine kurzlebigen CDN-Adressen speichern.
+  const posts = {
+    DX2Pb2SuKVw: [
+      'reel',
+      'Vor dem Umbau. In der alten Halle und auf dem Gelände soll der Indoor-Court entstehen.',
+    ],
+    DadJVLWoi6b: ['reel', 'Die alte Halle ist abgetragen. Der Bauplatz ist vorbereitet und der Kran steht.'],
+    Dc3I9QlDtNX: [
+      'p',
+      'Schalung und Beton auf der Baustelle in Wissing. Das Fundament unserer Halle ist fertig.',
+    ],
+    DdtMjJoO6Ik: ['reel', 'Die ersten Schläger und Bälle für W1 kommen vom Tennisbesaitungsservice Lorenz.'],
+  }
+  const choices = all('[data-post]')
+  const postStage = $('#postStage')
+  const cover = $('.postCover')
+  const closePost = $('#postClose')
+  let selected = $('#postChoices [aria-pressed=true]')
+  function frame(title, url) {
+    const item = document.createElement('iframe')
+    item.title = title
+    item.referrerPolicy = 'strict-origin-when-cross-origin'
+    item.allow = 'fullscreen; picture-in-picture; encrypted-media; autoplay'
+    item.allowFullscreen = true
+    item.src = url
+    return item
+  }
+  function showPost() {
+    const title = 'W1 Padel auf Instagram · ' + $('#postTitle').textContent
+    const post = frame(title, $('#postLink').href + 'embed/')
+    postStage.replaceChildren(cover, post)
+    cover.hidden = true
+    closePost.hidden = false
+    postStage.classList.toggle('reel', posts[selected.dataset.post][0] === 'reel')
+    if (innerWidth <= 875) postStage.scrollIntoView({ block: 'nearest' })
+    post.focus({ preventScroll: true })
+  }
+  function hidePost() {
+    postStage.querySelector('iframe')?.remove()
+    postStage.classList.remove('reel')
+    cover.hidden = false
+    closePost.hidden = true
+  }
+  for (const button of choices) {
+    button.onclick = () => {
+      selected = button
+      for (const item of choices) item.setAttribute('aria-pressed', item === button)
+      const id = button.dataset.post
+      const [type, description] = posts[id]
+      const date = new Date(button.querySelector('time').dateTime + 'T12:00Z')
+      $('.postDate').textContent = date.toLocaleDateString('de-DE', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      })
+      $('#postTitle').textContent = button.querySelector('strong').textContent
+      $('#postCaption').textContent = description
+      $('#postLoad').firstChild.textContent = type === 'p' ? 'Foto anzeigen' : 'Reel anzeigen'
+      $('#postLink').href = 'https://www.instagram.com/' + type + '/' + id + '/'
+      if (!closePost.hidden) showPost()
+    }
+  }
+  $('#postLoad').onclick = showPost
+  closePost.onclick = () => {
+    hidePost()
+    selected.focus()
+  }
+
+  // Lokale Dateien haben keinen HTTP-Referrer für den YouTube-Player.
+  if (/^https?:$/.test(location.protocol)) {
+    for (const link of all('a[data-match]')) {
+      link.onclick = (event) => {
+        if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.button > 0) return
+        event.preventDefault()
+        const title = link.querySelector('strong').textContent
+        modal(
+          title,
+          '<div class="gamePlayer"></div><p class="videoCredit">Original von Premier Padel · </p>',
+          true,
+        )
+        const player = frame(
+          title + ' · Premier Padel',
+          'https://www.youtube-nocookie.com/embed/' + link.dataset.match + '?playsinline=1&rel=0&autoplay=1',
+        )
+        if (link.hasAttribute('data-portrait')) player.classList.add('portrait')
+        $('.gamePlayer').append(player)
+        const fallback = link.cloneNode(false)
+        fallback.removeAttribute('data-match')
+        fallback.textContent = 'Auf YouTube öffnen'
+        fallback.className = 'under'
+        $('.videoCredit').append(fallback)
+      }
+    }
+  }
+
+  // Stummer Hochformat-Schnitt. Die Medienzeit steuert die Typografie auch beim Spulen.
+  const clips = [
+    {
+      el: $('#filmVideo'),
+      src: 'https://videos.pexels.com/video-files/34445213/14595186_1440_2560_60fps.mp4',
+      offset: 0,
+    },
+    {
+      el: $('#filmSunset'),
+      src: 'https://videos.pexels.com/video-files/34445207/14595301_1440_2560_60fps.mp4',
+      offset: 6,
+    },
+  ]
+  const stage = $('#filmStage')
+  const toggle = $('#filmPlay')
+  const seek = $('#filmSeek')
+  const playButton = $('#filmStart')
+  const controls = $('#filmControls')
+  const status = $('.movieStatus')
+  const full = $('#filmExpand')
+  const length = Number(seek.max)
+  const copy = $('#titles')
+  let active = clips[0]
+  let playing = false
+  let initiated = false
+  let finish = false
+  let serial = 0
+  let monitor = 0
+  const stamp = (seconds) => '0:' + String(Math.floor(seconds)).padStart(2, '0')
+  function display(at) {
+    seek.value = at
+    seek.setAttribute('aria-valuetext', Math.floor(at) + ' von 18 Sekunden')
+    $('#filmTimer').textContent = stamp(at)
+    const phase = at < 2.8 ? 'entry' : at < 6 ? 'rally' : at < 8.5 ? 'turn' : at < 15 ? 'rally' : 'end'
+    if (copy.dataset.phase === phase) return
+    copy.dataset.phase = phase
+    copy.innerHTML = {
+      entry: '<span>Feierabend.</span>',
+      turn: '<span>Noch ein <em>Ball?</em></span>',
+      rally: '',
+      end: '<span>W1 Padel<br><em>Wissing</em></span><small>Bei Geiselhöring</small>',
+    }[phase]
+  }
+  function state(on) {
+    playing = on
+    toggle.setAttribute('aria-label', on ? 'Film pausieren' : 'Film fortsetzen')
+    toggle.innerHTML = icon(on ? 'pause' : 'play')
+  }
+  function pause() {
+    serial++
+    clearTimeout(monitor)
+    state(false)
+    for (const clip of clips) if (!clip.el.paused) clip.el.pause()
+    status.textContent = ''
+  }
+  function broken() {
+    pause()
+    initiated = false
+    finish = false
+    stage.classList.remove('showVideo')
+    playButton.hidden = false
+    $('#filmButton').textContent = 'Erneut versuchen'
+    controls.hidden = true
+    status.textContent = 'Der Film konnte nicht laden. Die beiden Originale sind unten verlinkt.'
+  }
+  function buffering() {
+    clearTimeout(monitor)
+    status.textContent = 'Film lädt …'
+    monitor = setTimeout(() => {
+      if (playing && active.el.readyState < 3) broken()
+    }, 18000)
+  }
+  async function play() {
+    const id = ++serial
+    const video = active.el
+    if (video.error) return broken()
+    playButton.hidden = true
+    controls.hidden = false
+    state(true)
+    if (video.readyState < 3) buffering()
+    try {
+      await video.play()
+    } catch (error) {
+      if (id !== serial) return
+      if (error.name === 'NotAllowedError') {
+        pause()
+        status.textContent = 'Tippe auf Wiedergabe, um den Film fortzusetzen.'
+      } else broken()
+    }
+  }
+  function setTime(position, resume) {
+    const at = Math.min(length, Math.max(0, position))
+    const next = at < clips[1].offset ? clips[0] : clips[1]
+    if (next !== active) {
+      pause()
+      active.el.hidden = true
+      active = next
+      active.el.hidden = false
+    }
+    active.el.currentTime = at - active.offset
+    display(at)
+    if (resume) play()
+  }
+  function advance() {
+    if (active === clips[0]) {
+      setTime(6, playing)
+    } else {
+      pause()
+      display(length)
+      finish = true
+      controls.hidden = true
+      playButton.hidden = false
+      $('#filmButton').textContent = 'Noch einmal'
+      if (stage.contains(document.activeElement)) playButton.focus({ preventScroll: true })
+    }
+  }
+  for (const clip of clips) {
+    const video = clip.el
+    video.onplaying = () => {
+      if (clip !== active || !playing) {
+        video.pause()
+        return
+      }
+      status.textContent = ''
+      clearTimeout(monitor)
+      stage.classList.add('showVideo')
+    }
+    video.onwaiting = () => {
+      if (clip === active && playing) buffering()
+    }
+    video.ontimeupdate = () => {
+      if (clip !== active || finish || !initiated) return
+      const time = video.currentTime + clip.offset
+      if (time >= (clip === clips[0] ? clips[1].offset : length) && playing) advance()
+      else display(time)
+    }
+    video.onended = () => {
+      if (clip === active && playing) advance()
+    }
+    video.onerror = () => {
+      if (initiated && clip === active) broken()
+    }
+  }
+  playButton.onclick = () => {
+    if (!initiated) {
+      for (const clip of clips) {
+        clip.el.muted = true
+        clip.el.preload = clip === clips[0] ? 'auto' : 'metadata'
+        clip.el.src = clip.src
+      }
+      initiated = true
+    }
+    finish = false
+    setTime(0, true)
+    toggle.focus({ preventScroll: true })
+  }
+  toggle.onclick = () => (playing ? pause() : play())
+  seek.oninput = () => setTime(Math.min(length - 0.1, Number(seek.value)), playing)
+  if (!stage.requestFullscreen) full.hidden = true
+  full.onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen()
+      else await stage.requestFullscreen()
+    } catch {
+      full.hidden = true
+    }
+  }
+  document.addEventListener('fullscreenchange', () => {
+    full.setAttribute('aria-label', document.fullscreenElement ? 'Vollbild verlassen' : 'Vollbild')
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playing) pause()
+  })
+  const stop = (key) => {
+    if (key !== 'film' && playing) pause()
+    if (key !== 'baustelle' && !closePost.hidden) hidePost()
+    if (dialog.open && dialog.querySelector('.gamePlayer')) dialog.close()
+  }
+  window.addEventListener('pagehide', () => stop(''))
+  return stop
+}
+
+
 
 
 
@@ -656,6 +968,9 @@ const paths = {
   prev: 'M15 5l-7 7 7 7',
   next: 'M9 5l7 7-7 7',
   play: 'M7 4.5v15L19.5 12z',
+  pause: 'M7 4v16M17 4v16',
+  instagram:
+    'M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0zM17.5 6.5h.02',
   user: 'M16.2 7.3a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 1 1 8.4 0zM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1',
   stopwatch: 'M20.5 14a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0zM10 2h4M12 5V2m6 5 2-2m-8 9 2.5-3.5',
   expand: 'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
@@ -715,6 +1030,7 @@ let minLead = 0,
   pageStart = '',
   busy = [],
   period = 'all',
+  autoPeriod = innerWidth <= 700,
   duration = 60,
   start = null,
   ready = false
@@ -780,7 +1096,8 @@ dialog.onclose = () => {
   adminKey = ''
   $('#content').replaceChildren()
 }
-const site = initSite({ $, all, icon, embedded, menu, policy, euro })
+const stopMedia = initMedia({ $, all, icon, modal, dialog })
+const site = initSite({ $, all, icon, embedded, menu, policy, euro, stopMedia })
 initFeatures({ $, all, icon, dialog, modal, go: site.go })
 const demo = () => mode !== 'live'
 function feesTable(fees = policy.fees) {
@@ -796,7 +1113,7 @@ $('#legal').onclick = () =>
   modal(
     'Impressum & Datenschutz',
     local
-      ? '<p>Vorschau für W1 Padel in Wissing. Der Testkalender speichert Buchungen nur in diesem Browser. Bitte ausschließlich Beispieldaten verwenden. Es werden keine E-Mails verschickt und keine Zahlungen ausgelöst.</p><p>Die Betreiberangaben und die Datenschutzerklärung für den Buchungsbetrieb stehen noch aus. Externe Links öffnen die jeweilige Website.</p><button class="under" id="reset">Lokale Testbuchungen zurücksetzen</button>'
+      ? '<p>Vorschau für W1 Padel in Wissing. Der Testkalender speichert Buchungen nur in diesem Browser. Bitte ausschließlich Beispieldaten verwenden. Es werden keine E-Mails verschickt und keine Zahlungen ausgelöst.</p><p>Erst wenn du einen Film oder Instagram-Beitrag öffnest, erhält der jeweilige Anbieter (Pexels, YouTube oder Instagram) Verbindungsdaten wie deine IP-Adresse. Das Hosting der Webvorschau erfolgt über GitHub Pages.</p><p>Die vollständigen Betreiberangaben und die Datenschutzerklärung für den Buchungsbetrieb stehen noch aus.</p><button class="under" id="reset">Lokale Testbuchungen zurücksetzen</button>'
       : '<p>Entwicklungsstand für W1 Padel in Wissing. Zur Buchung werden Name, E-Mail, Termin und Zahlungsstatus serverseitig verarbeitet. Testbetrieb nur mit Beispieldaten. Betreiberangaben und Datenschutzinformationen stehen noch aus.</p>',
   )
 dialog.addEventListener('click', (e) => {
@@ -842,11 +1159,8 @@ function renderDays() {
 }
 const matchCompactDay = () =>
   innerWidth < 480 || (innerWidth > 700 && innerWidth < 840) || (innerWidth >= 960 && innerWidth <= 1200)
-const inPeriod = (m) =>
-  period === 'all' ||
-  (period === 'am' && m < 720) ||
-  (period === 'pm' && m >= 720 && m < 1020) ||
-  (period === 'eve' && m >= 1020)
+const part = (m) => (m < 720 ? 'am' : m < 1020 ? 'pm' : 'eve')
+const inPeriod = (m) => period === 'all' || period === part(m)
 function allowed(min, date = day) {
   return (
     min + duration <= policy.close &&
@@ -862,19 +1176,40 @@ function nextAvailable() {
   }
 }
 function renderTimes() {
-  if (start !== null && (!allowed(start) || !inPeriod(start))) start = null
+  if (start !== null && !allowed(start)) start = null
   all('[data-duration]').forEach((el) =>
     el.setAttribute('aria-pressed', Number(el.dataset.duration) === duration),
   )
-  all('[data-period]').forEach((el) => el.setAttribute('aria-pressed', el.dataset.period === period))
-  let html = '',
-    free = 0
+  const counts = { all: 0, am: 0, pm: 0, eve: 0 }
+  const slots = []
   for (let m = policy.open; m + duration <= policy.close; m += policy.step) {
-    if (!inPeriod(m) || instant(day, m) <= Date.now() + minLead) continue
+    if (instant(day, m) <= Date.now() + minLead) continue
     const available = allowed(m)
-    if (available) free++
-    html += `<button data-time="${m}" aria-label="${clock(m)} bis ${clock(m + duration)} Uhr${available ? '' : ', belegt'}" aria-pressed="${start === m}" ${available ? '' : 'disabled'}>${clock(m)}</button>`
+    if (available) {
+      counts[part(m)]++
+      counts.all++
+    }
+    if (inPeriod(m)) slots.push({ m, available })
   }
+  // Auf schmalen Displays zunächst nur den nächsten freien Tagesabschnitt zeigen.
+  const current = start === null ? slots.find((slot) => slot.available)?.m : start
+  const visiblePeriod = autoPeriod && innerWidth <= 700 && current != null ? part(current) : period
+  all('[data-period]').forEach((el) => {
+    const name = el.dataset.period
+    el.setAttribute('aria-pressed', name === visiblePeriod)
+    el.querySelector('small').textContent = counts[name] + ' frei'
+  })
+  const free = counts[visiblePeriod]
+  $('#freeCount').textContent =
+    pretty(day) + ' · ' + free + (free === 1 ? ' freie Startzeit' : ' freie Startzeiten')
+  const showBusy = $('#showBusy').checked
+  const html = slots
+    .map(({ m, available }) => {
+      const hidden = (visiblePeriod !== 'all' && part(m) !== visiblePeriod) || (!available && !showBusy)
+      return `<button data-time="${m}" aria-label="${clock(m)} bis ${clock(m + duration)} Uhr${available ? '' : ', belegt'}" aria-pressed="${start === m}" ${hidden ? 'hidden' : ''} ${available ? '' : 'disabled'}>${clock(m)}</button>`
+    })
+    .join('')
+  $('#times').hidden = !free && !showBusy
   $('#noTimes').hidden = free > 0
   if (!free) {
     const suggestion = nextAvailable()
@@ -895,8 +1230,12 @@ function renderTimes() {
   }
   const focused = document.activeElement?.dataset.time
   $('#times').innerHTML = html
+  const visible = all('#times button:not([hidden])').length
+  // Kurze Abschnitte gleichmäßig verteilen, damit kein einzelner Termin übrig bleibt.
+  const rows = Math.max(1, Math.ceil(visible / 7))
+  $('#times').dataset.columns = String(Math.max(4, Math.ceil(visible / rows)))
   $('#times').setAttribute('aria-busy', 'false')
-  if (focused) $(`[data-time="${focused}"]`)?.focus({ preventScroll: true })
+  if (focused) $(`[data-time="${focused}"]:not([hidden])`)?.focus({ preventScroll: true })
   updateSummary()
 }
 function updateSummary() {
@@ -910,7 +1249,7 @@ function updateSummary() {
   $('#cost').textContent = euro(price)
   $('#splitPrice').textContent = euro(Math.round(price / 4)) + ' pro Person zu viert'
   $('#proceed').disabled = !chosen || !ready
-  $('#proceed').textContent = window.innerWidth <= 580 ? 'Weiter' : 'Weiter zur Buchung'
+  $('#proceed').textContent = window.innerWidth <= 700 ? 'Weiter' : 'Weiter zur Buchung'
   $('.summary').classList.toggle('ready', chosen)
 }
 function selectDay(d, newPage = false) {
@@ -964,14 +1303,18 @@ all('[data-period]').forEach(
   (el) =>
     (el.onclick = () => {
       if (!ready) return
+      autoPeriod = false
       period = el.dataset.period
       $('#calendarError').textContent = ''
       renderTimes()
     }),
 )
+$('#showBusy').onchange = () => {
+  if (ready) renderTimes()
+}
 $('#times').onclick = (e) => {
   const btn = e.target.closest('button')
-  if (!btn || btn.disabled || !ready) return
+  if (!btn || btn.disabled || btn.hidden || !ready) return
   start = Number(btn.dataset.time)
   $('#calendarError').textContent = ''
   all('#times button').forEach((b) => b.setAttribute('aria-pressed', b === btn))
@@ -988,6 +1331,7 @@ window.addEventListener('resize', () => {
   if (layout !== next) {
     layout = next
     renderDays()
+    renderTimes()
   }
   updateSummary()
 })
@@ -1019,10 +1363,11 @@ async function refresh(force = false) {
     }
     $('#date').min = first
     $('#date').max = last
+    $('#notice').hidden = !demo()
     $('#mode').innerHTML =
       icon('info') +
       (demo()
-        ? 'Vorschau · Testbuchungen mit Beispielpreisen'
+        ? 'Beispielpreise für den ganzen Court'
         : 'Inkl. MwSt. · ' + data.minLead + ' Min. Buchungsvorlauf')
     $('#feeTable').innerHTML = feesTable()
     $('#hours').textContent =

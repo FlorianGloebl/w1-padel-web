@@ -1,49 +1,48 @@
 <!doctype html>
-<html lang="de" data-demo>
-<head>
+<html lang="de" data-demo=""><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>W1 Padel · Indoor-Padel in Wissing bei Geiselhöring</title>
-  <meta name="description" content="In Wissing bei Geiselhöring entsteht euer Indoor-Padelcourt. Erfahrt die Geschichte von W1, lernt Padel und plant euer Doppel.">
+  <title>Indoor-Padel in Wissing bei Geiselhöring · W1 Padel</title>
+  <meta name="description" content="Der Indoor-Court für euer Doppel. Entdeckt W1, lernt Padel und plant eure erste Runde in Wissing.">
   <meta name="theme-color" content="#081d17">
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/w1.svg">
-  <link rel="stylesheet" href="style.css">
-  <script src="w1.js" defer></script>
-</head>
+  <link rel="stylesheet" href="style.css?v=c93f873946">
+  <script src="w1.js?v=373e0613a3" defer=""></script>
+<meta property="og:title" content="Indoor-Padel in Wissing bei Geiselhöring · W1 Padel"><meta property="og:description" content="Der Indoor-Court für euer Doppel. Entdeckt W1, lernt Padel und plant eure erste Runde in Wissing."><meta property="og:image" content="https://floriangloebl.github.io/w1-padel-web/assets/match.webp"><meta property="og:url" content="https://floriangloebl.github.io/w1-padel-web/"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"></head>
 <body>
-  <a href="#buchen" class="skip">Zum Kalender</a>
-  <header id="start">
+  <a href="buchen.html" class="skip" data-route="buchen">Zum Kalender</a>
+  <header id="start" data-static="">
     <div class="slides" aria-hidden="true">
       <img class="active" id="matchImage" src="assets/match.webp" fetchpriority="high" alt="">
     </div>
     <div class="wrap top">
-      <a class="brand" href="#start" aria-label="W1 Padel Startseite"><img id="wordmark" src="assets/w1.svg" alt="" width="89" height="40">PADEL</a>
+      <a class="brand" href="index.html" aria-label="W1 Padel Startseite" data-route="start"><img id="wordmark" src="assets/w1.svg" alt="" width="89" height="40">PADEL</a>
       <nav id="nav" aria-label="Hauptmenü">
-        <a href="#start" aria-current="page">Start</a>
-        <a href="#anlage">Der Court</a>
-        <a href="#geschichte">Über W1</a>
-        <a href="#padel">Padel lernen</a>
-        <a href="#preise">Preise</a>
-        <a href="#faq">Anfahrt &amp; FAQ</a>
+        <a href="index.html" data-route="start" aria-current="page">Start</a>
+        <a href="anlage.html" data-route="anlage">Der Court</a>
+        <a href="geschichte.html" data-route="geschichte">Über W1</a>
+        <a href="padel.html" data-route="padel">Padel lernen</a>
+        <a href="preise.html" data-route="preise">Preise</a>
+        <a href="faq.html" data-route="faq">Anfahrt &amp; FAQ</a>
       </nav>
       <div class="account">
         <button id="mine" class="circle" aria-label="Meine Buchungen" title="Meine Buchungen"><span data-icon="user"></span></button>
-        <a href="#buchen" class="primary book-link">Court buchen<span data-icon="diagonal"></span></a>
+        <a href="buchen.html" class="primary book-link" data-route="buchen">Court buchen<span data-icon="diagonal"></span></a>
         <button id="menu" class="circle" aria-controls="nav" aria-label="Menü öffnen" aria-expanded="false" data-icon="menu"></button>
       </div>
     </div>
     <div class="wrap hero" data-view="start">
       <div class="kicker"><span data-icon="pin"></span>Wissing bei Geiselhöring</div>
       <h1>Dein Court.<br><em>Dein Spiel.</em></h1>
-      <p>Indoor-Padel in Niederbayern. Bald in Wissing.</p>
+      <p>Indoor-Padel zwischen Straubing und Dingolfing.</p>
       <div class="actions">
-        <a href="#buchen" class="primary">Court buchen<span data-icon="arrow"></span></a>
-        <button class="learn" data-learn><span data-icon="play"></span>So geht Padel</button>
+        <a href="buchen.html" class="primary" data-route="buchen">Court buchen<span data-icon="arrow"></span></a>
+        <a class="learn" href="index.html#film" data-route="film"><span data-icon="play"></span>Film ansehen</a>
       </div>
     </div>
     <div class="wrap hero-base" data-view="start">
-      <a class="jump" href="#entdecken"><span data-icon="down"></span>W1 entdecken</a>
+      <a class="jump" href="index.html#entdecken" data-route="entdecken"><span data-icon="down"></span>W1 entdecken</a>
       <div class="gallery" role="group" aria-label="Bildergalerie">
         <span class="counter" aria-live="polite"><b id="slideNum">01</b><span class="sr"> von 3. <span id="slideText">Vorhand im Abendlicht</span></span></span>
         <div class="segments">
@@ -67,42 +66,63 @@
       </div>
       <section class="wrap intro spread">
         <div class="story">
-          <div class="eyebrow">Willkommen bei W1</div>
-          <h2>Ein Platz.<br>Vier Freunde.</h2>
-          <p>Wer hat am Donnerstag Zeit? Drei Zusagen, und schon steht euer Doppel. In Wissing entsteht ein Indoor-Court für genau diese Abende.</p>
-          <p>Die Halle ist noch im Bau. Schaut euch schon jetzt den Entwurf an und probiert aus, wie ihr eure Spielzeit reserviert.</p>
-          <a class="textlink" href="#anlage">Den Court entdecken<span data-icon="arrow"></span></a>
+          <div class="eyebrow">Eure Gastgeber</div>
+          <h2>Servus aus<br>Wissing.</h2>
+          <p>Wo früher eine landwirtschaftliche Halle stand, bauen wir einen Padelplatz. Genau einen. So habt ihr die Halle für euer Doppel ganz für euch.</p>
+          <p>Im Winter 2026/27 wollen wir aufmachen. Bis dahin zeigen wir euch, was sich bei uns am Hof tut.</p>
+          <p class="hosts"><strong>Wolfgang und Susi Kammermeier</strong><span>Gründer und Gastgeber von W1 Padel</span></p>
+          <a class="textlink" href="geschichte.html#baustelle" data-route="baustelle">Bilder vom Bau<span data-icon="arrow"></span></a>
         </div>
         <figure class="scene">
-          <img id="teamPhoto" src="assets/team.webp" alt="Vier Freunde lachen am Netz nach einem Doppel." width="1536" height="1024" loading="lazy">
-          <figcaption class="stamp"><span data-icon="ball"></span>W1 PADEL<span>WISSING</span></figcaption>
+          <img data-copy="landPhoto" alt="Illustration von Feldern im Gäuboden im Abendlicht" width="1774" height="887" loading="lazy" src="assets/land.webp">
+          <figcaption class="caption">Gäuboden · Illustration</figcaption>
         </figure>
       </section>
-      <section class="explore">
-        <div class="wrap">
-          <div class="eyebrow">Dein Einstieg</div>
-          <h2>Bereit für die erste Runde?</h2>
-          <div class="routes">
-            <a href="#padel"><img data-copy="smashImage" alt=""><span>Padel lernen</span><i data-icon="diagonal"></i></a>
-            <a href="#preise"><img data-copy="gear" alt=""><span>Preise &amp; Zeiten</span><i data-icon="diagonal"></i></a>
-            <a href="#geschichte"><img data-copy="landPhoto" alt=""><span>Unsere Geschichte</span><i data-icon="diagonal"></i></a>
+      <section class="explore" id="film" aria-labelledby="filmTitle">
+        <div class="wrap filmLayout">
+          <div class="story">
+            <div class="eyebrow">W1 Kurzfilm · 18 Sekunden</div>
+            <h2 id="filmTitle">Eine Runde<br><em>nach Feierabend.</em></h2>
+            <p>Beim Padel bleibt der Ball oft länger im Spiel, als man denkt. Die Glaswand bringt ihn zurück. Wer das zum ersten Mal erlebt, greift schon mal ins Leere.</p>
+            <div class="filmLinks">
+              <a href="padel.html#spielvideos" data-route="spielvideos"><span data-icon="play"></span>Ballwechsel der Profis ansehen</a>
+              <button data-learn=""><span data-icon="court"></span>Die drei Grundregeln</button>
+              <a href="padel.html#runden" data-route="runden"><span data-icon="pair"></span>Ein Doppel planen</a>
+            </div>
+          </div>
+          <div class="filmColumn">
+            <div class="filmStage" id="filmStage" role="group" aria-label="W1 Kurzfilm über Padel nach Feierabend, ohne Ton">
+              <img data-copy="smashImage" class="poster" alt="" src="assets/smash.webp" loading="lazy">
+              <video id="filmVideo" playsinline="" muted="" preload="none" aria-label="Ein Spieler beim Schlagtraining im Freien"></video>
+              <video id="filmSunset" playsinline="" muted="" preload="none" hidden="" aria-label="Padel unter freiem Himmel im Abendlicht"></video>
+              <img data-copy="wordmark" class="filmLogo" alt="W1" src="assets/w1.svg" loading="lazy">
+              <div id="titles" aria-hidden="true"></div>
+              <button class="filmStart primary" id="filmStart"><span data-icon="play"></span><span id="filmButton">Film starten</span></button>
+              <div id="filmControls" hidden="">
+                <button id="filmPlay" aria-label="Film pausieren" data-icon="pause"></button>
+                <input id="filmSeek" aria-label="Filmposition" type="range" min="0" max="18" step="0.1" value="0">
+                <span id="filmTimer">0:00</span>
+                <button id="filmExpand" aria-label="Vollbild" data-icon="expand"></button>
+              </div>
+            </div>
+            <p class="movieStatus" role="status"></p>
+            <p class="creditLine">Aufnahmen von anderen Plätzen. Beim Start laden zwei Clips von Khezez über Pexels. <a href="https://www.pexels.com/video/young-man-playing-padel-tennis-outdoors-34445213/" rel="noopener noreferrer" target="_blank">Training</a> · <a href="https://www.pexels.com/video/young-adult-playing-padel-tennis-in-sunlit-court-34445207/" rel="noopener noreferrer" target="_blank">Abendspiel</a></p>
           </div>
         </div>
       </section>
       <section class="wrap homeVisit">
-        <div><div class="eyebrow">Vor dem Spiel</div><h2>Auf nach Wissing.</h2></div>
-        <a class="textlink" href="#faq">Anfahrt und häufige Fragen<span data-icon="arrow"></span></a>
+        <div><div class="eyebrow">Vor dem Spiel</div><h2>Der Weg zu uns.</h2></div>
+        <a class="textlink" href="faq.html" data-route="faq">Anfahrt und häufige Fragen<span data-icon="arrow"></span></a>
       </section>
     </div>
 
-    <section data-view="buchen" hidden class="wrap booking" id="buchen" aria-labelledby="bookTitle">
+    <section data-view="buchen" hidden="" class="wrap booking" id="buchen" aria-labelledby="bookTitle">
       <div class="fallback">
         <h2 class="marked">Court buchen</h2>
         <p>Der Buchungskalender braucht einen Browser mit aktiviertem JavaScript.</p>
         <p class="fileAdvice">In der Dateivorschau siehst du nur das Layout. Öffne auf dem Mac Safari, drücke <strong>⌘O</strong> und wähle <strong>W1-Padel.html</strong>.</p>
       </div>
       <div class="calendar">
-        <p id="notice" class="notice">Vorschau · Die Halle ist noch im Bau. Bitte nur Beispieldaten verwenden.</p>
         <div class="bookingHead">
           <h2 id="bookTitle" class="marked">Court buchen</h2>
           <div class="duration" role="group" aria-label="Spieldauer">
@@ -110,29 +130,32 @@
             <button data-duration="90" aria-pressed="false">90 Min.</button>
           </div>
         </div>
+        <p id="notice"><strong>Testkalender</strong> · Keine verbindliche Buchung</p>
         <div class="dateHead">
           <label id="dateControl">
             <span data-icon="calendar"></span><strong id="month">Datum wählen</strong><span data-icon="chevron"></span>
             <input id="date" type="date" aria-label="Datum wählen">
           </label>
           <div class="row">
-            <button id="today" disabled>Heute</button>
-            <button id="backDate" class="circle" disabled aria-label="Vorherige Tage" data-icon="prev"></button>
-            <button id="forwardDate" class="circle" disabled aria-label="Nächste Tage" data-icon="next"></button>
+            <button id="today" disabled="">Heute</button>
+            <button id="backDate" class="circle" disabled="" aria-label="Vorherige Tage" data-icon="prev"></button>
+            <button id="forwardDate" class="circle" disabled="" aria-label="Nächste Tage" data-icon="next"></button>
           </div>
         </div>
         <div id="days" class="days" role="group" aria-label="Spieltag"></div>
         <div class="timeHead">
           <h3>Startzeit</h3>
-          <div class="periods" role="group" aria-label="Startzeiten filtern">
-            <button data-period="all" aria-pressed="true">Alle</button>
-            <button data-period="am" aria-pressed="false">Vormittag</button>
-            <button data-period="pm" aria-pressed="false">Nachmittag</button>
-            <button data-period="eve" aria-pressed="false">Abend</button>
-          </div>
+          <label class="showBusy"><input type="checkbox" id="showBusy">Belegte anzeigen</label>
         </div>
+          <div class="periods" role="group" aria-label="Startzeiten filtern">
+            <button data-period="all" aria-pressed="true">Alle<small></small></button>
+            <button data-period="am" aria-pressed="false">Vormittag<small></small></button>
+            <button data-period="pm" aria-pressed="false">Nachmittag<small></small></button>
+            <button data-period="eve" aria-pressed="false">Abend<small></small></button>
+          </div>
+        <p class="sr" id="freeCount" role="status"></p>
         <div id="times" role="group" aria-label="Startzeiten" aria-busy="true"></div>
-        <p id="noTimes" class="empty" hidden><span></span> <button class="under" id="suggest"></button></p>
+        <p id="noTimes" class="empty" hidden=""><span></span> <button class="under" id="suggest"></button></p>
         <p class="error" id="calendarError" role="alert"></p>
         <div class="below">
           <span id="mode" role="status">Der Kalender lädt …</span>
@@ -153,12 +176,12 @@
           <div class="tear"></div>
           <div class="total"><strong>Courtpreis</strong><strong id="cost"></strong></div>
           <p id="splitPrice"></p>
-          <button id="proceed" disabled class="primary">Weiter zur Buchung</button>
+          <button id="proceed" disabled="" class="primary">Weiter zur Buchung</button>
         </div>
       </aside>
     </section>
 
-    <div data-view="anlage" id="anlage" hidden>
+    <div data-view="anlage" id="anlage" hidden="">
       <section class="wrap feature" aria-labelledby="courtTitle">
         <button class="photo" id="enlarge" aria-label="Court in der Galerie vergrößern">
           <img id="courtImage" src="assets/court.webp" loading="lazy" width="1853" height="849" alt="Entwurf des Indoor-Courts mit Glaswänden und grünem Boden in einer Halle mit Holzdecke.">
@@ -171,9 +194,9 @@
           <ul class="specs">
             <li><span data-icon="court"></span>Ein überdachter Platz mit Glaswänden</li>
             <li><span data-icon="clock"></span><span id="hours">Geplant täglich von 08:00 bis 22:00 Uhr</span></li>
-            <li><span data-icon="build"></span>Im Bau · Eröffnungstermin folgt</li>
+            <li><span data-icon="build"></span>Eröffnung für Winter 2026/27 geplant</li>
           </ul>
-          <a class="primary" href="#buchen">Spielzeit wählen<span data-icon="arrow"></span></a>
+          <a class="primary" href="buchen.html" data-route="buchen">Spielzeit wählen<span data-icon="arrow"></span></a>
         </div>
       </section>
       <section class="light">
@@ -186,7 +209,7 @@
               <h3>Das Aufschlagfeld</h3>
               <p>Beim Aufschlag muss der Ball diagonal über das Netz ins gegenüberliegende Aufschlagfeld springen. Die Linie zählt mit.</p>
             </div>
-            <a class="textlink" href="#padel">Die Spielregeln ansehen<span data-icon="arrow"></span></a>
+            <a class="textlink" href="padel.html" data-route="padel">Die Spielregeln ansehen<span data-icon="arrow"></span></a>
           </div>
           <div class="pitchPanel" role="group" aria-label="Bereich des Courts auswählen">
             <div class="pitch" data-part="0">
@@ -201,10 +224,10 @@
       </section>
       <section class="wrap splitLine">
         <div><h2>Was kommt in die Tasche?</h2><p>Hallenschuhe, Sportkleidung, Padelschläger, Bälle und etwas zu trinken. Ob es Leihschläger geben wird, erfahrt ihr zur Eröffnung.</p></div>
-        <a class="primary" href="#faq">Besuch planen<span data-icon="arrow"></span></a>
+        <a class="primary" href="faq.html" data-route="faq">Besuch planen<span data-icon="arrow"></span></a>
       </section>
     </div>
-    <div data-view="geschichte" id="geschichte" hidden>
+    <div data-view="geschichte" id="geschichte" hidden="">
       <section class="landscape">
         <img id="landPhoto" src="assets/land.webp" alt="Landschaftsmotiv mit Feldern und einem Hof in der Abendsonne. KI-Illustration." width="1774" height="887" loading="lazy">
         <div class="wrap">
@@ -212,28 +235,69 @@
           <h2>Von Wissinga<br><em>zu W1.</em></h2>
         </div>
       </section>
+      <section class="wrap journal" id="baustelle" aria-labelledby="journalTitle">
+        <div class="story">
+          <div class="eyebrow">Bautagebuch · W1 Padel</div>
+          <h2 id="journalTitle">Bei uns<br>am Hof.</h2>
+          <p>Wir sind Wolfgang und Susi, die Gründer und Gastgeber von W1. Im Mai haben wir auf Instagram zum ersten Mal die alte Halle gezeigt. Im Juli stand an ihrer Stelle schon der Kran. Hier könnt ihr mitverfolgen, wie unser Court entsteht.</p>
+          <div id="postChoices" role="group" aria-label="Originalbeiträge von W1 auswählen">
+            <button data-post="DX2Pb2SuKVw" aria-pressed="false"><time datetime="2026-05-02">02.05.26</time><strong>Die alte Halle</strong><small>Reel</small></button>
+            <button data-post="DadJVLWoi6b" aria-pressed="false"><time datetime="2026-07-06">06.07.26</time><strong>Der Kran steht</strong><small>Reel</small></button>
+            <button data-post="Dc3I9QlDtNX" aria-pressed="true"><time datetime="2026-09-04">04.09.26</time><strong>Das Fundament</strong><small>Foto</small></button>
+            <button data-post="DdtMjJoO6Ik" aria-pressed="false"><time datetime="2026-09-25">25.09.26</time><strong>Die ersten Schläger</strong><small>Reel</small></button>
+          </div>
+          <a class="textlink" href="https://www.instagram.com/w1.padel/" target="_blank" rel="noopener noreferrer">@w1.padel auf Instagram<span data-icon="diagonal"></span></a>
+        </div>
+        <div class="postPane">
+          <div id="postStage">
+            <div class="postCover">
+              <div class="journalTop">
+                <span class="igMark" data-icon="instagram"></span>
+                <svg class="farmLines" viewBox="0 0 240 76" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" aria-hidden="true">
+                  <path d="M1 42Q37 33 82 44T171 49Q211 43 239 34M2 62Q64 36 123 45T239 61M22 68Q78 41 140 48M51 71Q108 44 156 50M91 72Q132 52 166 53M145 73L174 56 209 70M172 70L180 65 193 71"></path>
+                  <path d="M85 42V23L108 8H160L183 23V45M81 25L108 8 135 25H187L160 8M131 23V45M94 41V29H119V44M106 29V42M98 22H116M144 32H151V39H144ZM164 32H171V39H164Z"></path>
+                  <path d="M62 39V23M69 34Q82 30 74 21 78 14 67 11 63 3 55 12 45 12 47 21 38 32 55 35M62 29L56 23M62 32L69 25M204 44V29M209 38Q221 34 214 27 215 21 206 20 201 14 197 24 186 31 200 38"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="postDate">04. September 2026</span>
+                <h3 id="postTitle" aria-live="polite">Das Fundament</h3>
+                <p id="postCaption">Schalung und Beton auf der Baustelle in Wissing. Das Fundament unserer Halle ist fertig.</p>
+              </div>
+              <div>
+                <button class="primary" id="postLoad">Foto anzeigen<span data-icon="arrow"></span></button>
+                <p>Erst beim Anzeigen wird eine Verbindung zu Instagram hergestellt.</p>
+              </div>
+            </div>
+          </div>
+          <div class="postFoot">
+            <a class="under" id="postLink" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/p/Dc3I9QlDtNX/">Original auf Instagram öffnen</a>
+            <button id="postClose" class="under" hidden="">Schließen</button>
+          </div>
+        </div>
+      </section>
       <section class="wrap origins">
         <div class="story">
           <div class="eyebrow">Wo wir zu Hause sind</div>
-          <h2>Ein kleiner Ort.<br>Ein neues Spiel.</h2>
+          <h2>Drei für ein<br>Doppel?</h2>
           <p>In der Hainsbacher Festschrift von 1998 steht bei Wissing eine erstaunliche Zahl. Damals lebten hier drei Menschen. Für ein Padel-Doppel hätte noch einer gefehlt.</p>
-          <p>Heute entsteht hier ein Treffpunkt für Viererrunden aus Geiselhöring und Umgebung. Das ist die Idee von W1. Ein Ort, an dem ihr euch zum Spielen verabredet und gleich nach dem letzten Ballwechsel den nächsten Termin ausmacht.</p>
+          <p>Zum Glück ist der Weg aus den Nachbarorten kurz. Wer aus Richtung Straubing oder Dingolfing zu uns fährt, landet mitten in den Feldern bei Geiselhöring.</p>
         </div>
         <ol class="timeline">
           <li><span>1031</span><div><h3>Wissinga</h3><p>Ein Verzeichnis des Regensburger Klosters St. Emmeram nennt den Ort bereits unter diesem Namen.</p></div></li>
-          <li><span>1998</span><div><h3>Der Wissinger Hof</h3><p>Die Festschrift der Feuerwehr Hainsbach erzählt vom Hof und von einer Familie, die damals schon rund 150 Jahre dort lebte.</p></div></li>
-          <li><span>Heute</span><div><h3>W1 Padel entsteht</h3><p>In Wissing wird eine Halle für einen Indoor-Court gebaut. Damit ist eure Runde auch an einem verregneten Novemberabend möglich.</p></div></li>
-          <li><span>Ausblick</span><div><h3>Der erste Aufschlag</h3><p>Sobald der Eröffnungstag feststeht, findet ihr ihn hier. Bis dahin könnt ihr den Buchungskalender ausprobieren.</p></div></li>
+          <li><span>1998</span><div><h3>Der Wissinger Hof</h3><p>Die Festschrift der Feuerwehr Hainsbach berichtet, dass die Familie Kammermeier damals schon rund 150 Jahre in Wissing lebte.</p></div></li>
+          <li><span>2026</span><div><h3>W1 Padel entsteht</h3><p>Die alte landwirtschaftliche Halle weicht dem Neubau. Im September ist das Fundament fertig.</p></div></li>
+          <li><span>26/27</span><div><h3>Der erste Aufschlag</h3><p>Die Eröffnung ist für den Winter geplant. Den genauen Tag geben wir hier und auf Instagram bekannt.</p></div></li>
         </ol>
       </section>
       <div class="wrap credits">Zur Ortsgeschichte · <a href="https://hainsbach.de/chronik/" target="_blank" rel="noopener noreferrer">Chronik Hainsbach</a> und <a href="https://www.feuerwehr-hainsbach.de/images/festschrift-hainsbach-1998.pdf#page=68" target="_blank" rel="noopener noreferrer">Festschrift 1998, S. 66</a>. Das Landschaftsbild ist eine KI-Illustration.</div>
       <section class="banner">
-        <img data-copy="teamPhoto" alt="">
-        <div class="wrap"><h2>Wen nimmst<br>du <em>mit?</em></h2><a class="primary" href="#runden">Doppel planen<span data-icon="arrow"></span></a></div>
+        <img id="teamPhoto" src="assets/team.webp" alt="" width="1536" height="1024" loading="lazy">
+        <div class="wrap"><h2>Wen nimmst<br>du <em>mit?</em></h2><a class="primary" href="padel.html#runden" data-route="runden">Doppel planen<span data-icon="arrow"></span></a></div>
       </section>
     </div>
 
-    <div data-view="padel" id="padel" hidden>
+    <div data-view="padel" id="padel" hidden="">
       <section class="wrap spread">
         <div class="story">
           <div class="eyebrow">Padel lernen</div>
@@ -247,7 +311,19 @@
         </div>
         <div class="photo">
           <img id="smashImage" src="assets/smash.webp" alt="Eine Spielerin holt zum Smash aus." loading="lazy">
-          <button data-learn class="learn"><span data-icon="play"></span>Alle drei Regeln</button>
+          <button data-learn="" class="learn"><span data-icon="play"></span>Alle drei Regeln</button>
+        </div>
+      </section>
+      <section class="wrap proGames" id="spielvideos" aria-labelledby="gamesTitle">
+        <div class="story">
+          <div class="eyebrow">Premier Padel · Turnieraufnahmen</div>
+          <h2 id="gamesTitle">Schaut auf<br>die Wand.</h2>
+          <p>Achtet darauf, wie die Profis den Ball an sich vorbeilassen und erst spielen, wenn er von der Scheibe zurückkommt.</p>
+        </div>
+        <div class="proLinks">
+          <a href="https://www.youtube.com/watch?v=PpfnHeXkWOQ" target="_blank" rel="noopener noreferrer" data-match="PpfnHeXkWOQ"><span data-icon="play"></span><span><strong>Die Matchbälle der Saison</strong><small>Premier Padel · 2024</small></span><i data-icon="diagonal"></i></a>
+          <a href="https://www.youtube.com/watch?v=4E1ifiVsSg4" target="_blank" rel="noopener noreferrer" data-match="4E1ifiVsSg4" data-portrait=""><span data-icon="play"></span><span><strong>Die besten Punkte in Rom</strong><small>Italy Major · 2025 · Kurzvideo</small></span><i data-icon="diagonal"></i></a>
+          <p>Die Videos laden erst beim Anklicken von YouTube.</p>
         </div>
       </section>
       <section class="testPlay">
@@ -257,7 +333,7 @@
             <h3 id="question"></h3>
             <div class="quizAnswers"></div>
             <p id="verdict" aria-live="polite"></p>
-            <button class="textlink" id="nextQuiz" hidden>Weiter<span data-icon="arrow"></span></button>
+            <button class="textlink" id="nextQuiz" hidden="">Weiter<span data-icon="arrow"></span></button>
           </div>
         </div>
       </section>
@@ -279,12 +355,12 @@
             <button data-length="90" aria-pressed="false">90 Min.</button>
           </div>
           <ol id="roundList" aria-live="polite"></ol>
-          <a class="primary" data-book="60" id="planBook" href="#buchen"><span>60 Minuten wählen</span><span data-icon="arrow"></span></a>
+          <a class="primary" data-book="60" id="planBook" href="buchen.html" data-route="buchen"><span>60 Minuten wählen</span><span data-icon="arrow"></span></a>
         </div>
       </section>
     </div>
 
-    <div data-view="preise" id="preise" hidden>
+    <div data-view="preise" id="preise" hidden="">
       <section class="wrap feature prices" aria-labelledby="priceTitle">
       <div class="story">
         <div class="eyebrow">Preise</div>
@@ -298,10 +374,10 @@
           </tbody>
         </table>
         <small id="prices">Beispielpreise für die Vorschau</small>
-        <a class="primary" href="#buchen"><span data-icon="calendar"></span>Zum Buchungskalender</a>
+        <a class="primary" href="buchen.html" data-route="buchen"><span data-icon="calendar"></span>Zum Buchungskalender</a>
       </div>
       <div class="photo">
-        <img data-copy="gear" alt="Ein Padelschläger und gelbe Bälle liegen auf dem Court.">
+        <img data-copy="gear" alt="Ein Padelschläger und gelbe Bälle liegen auf dem Court." src="assets/racket.webp" loading="lazy">
         
       </div>
     </section>
@@ -315,17 +391,17 @@
             <button id="priceTerms" class="under">Stornobedingungen ansehen</button>
           </div>
           <div class="tariffs">
-            <a data-book="60" href="#buchen"><span><strong>60 Min.</strong>Eine schnelle Runde</span><strong data-total="60">32 €</strong><i data-icon="diagonal"></i></a>
-            <a data-book="90" href="#buchen"><span><strong>90 Min.</strong>Zeit für die Revanche</span><strong data-total="90">48 €</strong><i data-icon="diagonal"></i></a>
+            <a data-book="60" href="buchen.html" data-route="buchen"><span><strong>60 Min.</strong>Eine schnelle Runde</span><strong data-total="60">32 €</strong><i data-icon="diagonal"></i></a>
+            <a data-book="90" href="buchen.html" data-route="buchen"><span><strong>90 Min.</strong>Zeit für die Revanche</span><strong data-total="90">48 €</strong><i data-icon="diagonal"></i></a>
           </div>
         </div>
       </section>
       <section class="wrap splitLine">
         <div><h2>Wer zahlt?</h2><p>Eine Person bucht den Platz und übernimmt den ganzen Courtpreis. Wie ihr den Betrag unter euch aufteilt, entscheidet ihr selbst.</p></div>
-        <a href="#faq" class="textlink">Fragen zur Buchung<span data-icon="arrow"></span></a>
+        <a href="faq.html" class="textlink" data-route="faq">Fragen zur Buchung<span data-icon="arrow"></span></a>
       </section>
     </div>
-    <div data-view="faq" id="faq" hidden>
+    <div data-view="faq" id="faq" hidden="">
       <section class="wrap spread visit">
         <div class="story">
           <div class="eyebrow">Anfahrt</div>
@@ -334,7 +410,7 @@
           <p>W1 entsteht in Wissing bei Geiselhöring im Landkreis Straubing-Bogen. Die Karte zeigt den Ortsteil. Den genauen Halleneingang und die Parkmöglichkeiten geben wir vor der Eröffnung bekannt.</p>
           <a class="textlink mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=Wissing%2C%2094333%20Geiselh%C3%B6ring%2C%20Deutschland" target="_blank" rel="noopener noreferrer">Wissing auf Google Maps<span data-icon="diagonal"></span></a>
         </div>
-        <figure class="scene"><img data-copy="landPhoto" alt="Illustration der niederbayerischen Landschaft"><figcaption class="caption">Niederbayern · KI-Illustration</figcaption></figure>
+        <figure class="scene"><img data-copy="landPhoto" alt="Illustration der niederbayerischen Landschaft" src="assets/land.webp" loading="lazy"><figcaption class="caption">Niederbayern · KI-Illustration</figcaption></figure>
       </section>
 
     <section class="wrap questions" id="fragen" aria-labelledby="faqTitle">
@@ -343,13 +419,13 @@
         <h2 id="faqTitle">Häufige <br>Fragen</h2><div class="filters" role="group" aria-label="Fragen filtern"><button data-filter="alle" aria-pressed="true">Alle</button><button data-filter="besuch" aria-pressed="false">Vor Ort</button><button data-filter="spiel" aria-pressed="false">Spiel</button><button data-filter="buchung" aria-pressed="false">Buchung</button></div>
       </div>
       <div>
-        <details data-topic="besuch"><summary>Wann können wir zum ersten Mal spielen?</summary><p>Die Halle ist noch im Bau. Sobald der Eröffnungstermin feststeht, erfahrt ihr ihn hier. Bis dahin könnt ihr die Buchung mit Beispieldaten ausprobieren.</p></details>
-        <details data-topic="besuch"><summary>Ist der Court wetterunabhängig?</summary><p>Ja, ihr spielt in einer Halle. Die geplanten Zeiten findet ihr unter <a class="under" href="#preise">Preise</a>.</p></details>
-        <details data-topic="spiel"><summary>Wie geht Padel und wie viele spielen mit?</summary><p>Ihr spielt zu viert, zwei gegen zwei. Das Besondere am Padel ist die Glaswand. Wenn der Ball erst auf dem Boden und dann an der Scheibe landet, geht der Ballwechsel weiter.</p><button class="under" data-learn>Aufschlag und Wandspiel ansehen</button></details>
+        <details data-topic="besuch"><summary>Wann können wir zum ersten Mal spielen?</summary><p>Wir planen die Eröffnung für den Winter 2026/27. Der genaue Tag steht noch aus. In unserem <a class="under" href="geschichte.html#baustelle" data-route="baustelle">Bautagebuch</a> seht ihr, was sich in Wissing tut.</p></details>
+        <details data-topic="besuch"><summary>Ist der Court wetterunabhängig?</summary><p>Ja, ihr spielt in einer Halle. Die geplanten Zeiten findet ihr unter <a class="under" href="preise.html" data-route="preise">Preise</a>.</p></details>
+        <details data-topic="spiel"><summary>Wie geht Padel und wie viele spielen mit?</summary><p>Ihr spielt zu viert, zwei gegen zwei. Das Besondere am Padel ist die Glaswand. Wenn der Ball erst auf dem Boden und dann an der Scheibe landet, geht der Ballwechsel weiter.</p><button class="under" data-learn="">Aufschlag und Wandspiel ansehen</button></details>
         <details data-topic="besuch"><summary>Was brauchen wir für unser erstes Match?</summary><p>Packt Hallenschuhe, Sportkleidung, Padelschläger und Padelbälle ein. Ob ihr vor Ort Schläger ausleihen könnt, geben wir zur Eröffnung bekannt.</p></details>
-        <details data-topic="spiel"><summary>Wie können wir zu viert die Teams wechseln?</summary><p>Mit unserem <a class="under" href="#runden">Doppelplaner</a> spielt ihr in drei Runden jede mögliche Paarung einmal.</p></details>
+        <details data-topic="spiel"><summary>Wie können wir zu viert die Teams wechseln?</summary><p>Mit unserem <a class="under" href="padel.html#runden" data-route="runden">Doppelplaner</a> spielt ihr in drei Runden jede mögliche Paarung einmal.</p></details>
         <details data-topic="buchung"><summary>Muss ich ein Konto anlegen?</summary><p>Nein. Du wählst Spieltag, Dauer und Startzeit. Ein Name und eine E-Mail-Adresse reichen für die ganze Gruppe. Über das Personensymbol oder „Meine Buchungen“ im Fußbereich findest du die Termine aus diesem Browser.</p></details>
-        <details data-topic="buchung"><summary>Wie bezahlen wir den Court?</summary><p>Eine Person bezahlt den gesamten Court. Wie viel das für jeden von euch ist, seht ihr unter <a class="under" href="#preise">Preise</a>. Für den Start planen wir Kartenzahlung über Stripe sowie Apple Pay und Google Pay auf unterstützten Geräten. In der Vorschau wird nichts abgebucht.</p></details>
+        <details data-topic="buchung"><summary>Wie bezahlen wir den Court?</summary><p>Eine Person bezahlt den gesamten Court. Wie viel das für jeden von euch ist, seht ihr unter <a class="under" href="preise.html" data-route="preise">Preise</a>. Für den Start planen wir Kartenzahlung über Stripe sowie Apple Pay und Google Pay auf unterstützten Geräten. In der Vorschau wird nichts abgebucht.</p></details>
         <details data-topic="buchung"><summary>Wie storniere ich eine Buchung?</summary><p>Öffne „Meine Buchungen“ und wähle den Termin aus. Bevor du die Stornierung bestätigst, siehst du die Gebühr und die genaue Erstattung.</p><div id="feeTable"></div></details>
       </div>
     </section>
@@ -360,15 +436,15 @@
     <div class="wrap">
       <div class="bottom">
         <div>
-          <a class="brand" href="#start" aria-label="W1 Padel Startseite"><img data-copy="wordmark" width="89" height="40" alt="W1">PADEL</a>
+          <a class="brand" href="index.html" aria-label="W1 Padel Startseite" data-route="start"><img data-copy="wordmark" width="89" height="40" alt="W1" src="assets/w1.svg" loading="lazy">PADEL</a>
           <p>Indoor-Padel in Wissing<br>bei Geiselhöring</p>
         </div>
-        <div><strong>W1 entdecken</strong><a href="#anlage">Der Court</a><a href="#geschichte">Über W1</a><a href="#faq">Anfahrt &amp; FAQ</a></div>
-        <div><strong>Spiel planen</strong><a href="#padel">Padel lernen</a><a href="#runden">Doppel planen</a><a href="#preise">Preise</a></div>
-        <div class="footerActions"><a class="primary" href="#buchen">Court buchen<span data-icon="diagonal"></span></a><button class="under" id="myGames">Meine Buchungen</button></div>
+        <div><strong>W1 entdecken</strong><a href="anlage.html" data-route="anlage">Der Court</a><a href="geschichte.html" data-route="geschichte">Über W1</a><a href="faq.html" data-route="faq">Anfahrt &amp; FAQ</a><a href="https://www.instagram.com/w1.padel/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
+        <div><strong>Spiel planen</strong><a href="padel.html" data-route="padel">Padel lernen</a><a href="padel.html#runden" data-route="runden">Doppel planen</a><a href="preise.html" data-route="preise">Preise</a></div>
+        <div class="footerActions"><a class="primary" href="buchen.html" data-route="buchen">Court buchen<span data-icon="diagonal"></span></a><button class="under" id="myGames">Meine Buchungen</button></div>
       </div>
       <div class="foot meta">
-        <span>W1 Padel · Alle Fotomotive sind KI-Visualisierungen.</span>
+        <span>W1 Padel · Standbilder sind KI-Illustrationen. Originale im <a class="under" href="geschichte.html#baustelle" data-route="baustelle">Bautagebuch</a>.</span>
         <button id="legal">Impressum &amp; Datenschutz</button>
         <button id="admin">Verwaltung</button>
         <button id="toTop">Nach oben ↑</button>
@@ -380,5 +456,6 @@
     <div class="dialogHead"><h2 id="modalTitle"></h2><button class="circle" id="close" aria-label="Schließen" data-icon="close"></button></div>
     <div id="content"></div><p class="error" role="alert" id="modalError"></p>
   </dialog>
-</body>
-</html>
+
+
+</body></html>
