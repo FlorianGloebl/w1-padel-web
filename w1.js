@@ -736,6 +736,54 @@ function initMedia({ $, all, icon, modal, dialog }) {
     selected.focus()
   }
 
+  // Das Doppel braucht kein YouTube-Konto. Die Zeitlupe lässt sich laufend umschalten.
+  $('#overhead').onclick = () => {
+    modal(
+      'Das Doppel von oben',
+      `
+      <div class="gamePlayer">
+        <video playsinline muted controls aria-label="Padelmatch aus der Vogelperspektive"></video>
+        <div class="speedControl" role="group" aria-label="Wiedergabegeschwindigkeit">
+          <button data-speed="1" aria-pressed="true">Normal</button>
+          <button data-speed="0.5" aria-pressed="false">Zeitlupe · 0,5×</button>
+        </div>
+        <p class="clipError" role="status"></p>
+        <p class="videoCredit">Aufnahme von Gianluca Guidi auf einem anderen Court · <a class="under" href="https://www.pexels.com/video/aerial-view-of-padel-court-match-in-play-32210388/" target="_blank" rel="noopener noreferrer">Original auf Pexels</a></p>
+      </div>`,
+      true,
+    )
+    const film = $('.gamePlayer video')
+    const error = $('.clipError')
+    const speeds = all('[data-speed]')
+    for (const speed of speeds)
+      speed.onclick = () => {
+        film.playbackRate = Number(speed.dataset.speed)
+      }
+    film.onratechange = () => {
+      for (const speed of speeds)
+        speed.setAttribute('aria-pressed', Number(speed.dataset.speed) === film.playbackRate)
+    }
+    film.onerror = () => {
+      error.textContent = 'Das Video konnte nicht laden. Öffne das Original auf Pexels.'
+    }
+    film.onplaying = () => {
+      error.textContent = ''
+    }
+    film.muted = true
+    film.src = 'https://videos.pexels.com/video-files/32210388/13737627_2560_1440_24fps.mp4'
+    film.play().catch(() => {
+      if (!film.error) error.textContent = 'Tippe im Video auf Wiedergabe.'
+    })
+    dialog.addEventListener(
+      'close',
+      () => {
+        film.pause()
+        film.removeAttribute('src')
+      },
+      { once: true },
+    )
+  }
+
   // Lokale Dateien haben keinen HTTP-Referrer für den YouTube-Player.
   if (/^https?:$/.test(location.protocol)) {
     for (const link of all('a[data-match]')) {

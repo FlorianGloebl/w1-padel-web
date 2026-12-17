@@ -3958,6 +3958,7 @@ header.inside {
   border-top: 1px solid #ccc9b8;
   padding-block: var(--space);
 }
+.proLinks #overhead,
 .proLinks [data-match] {
   width: 100%;
   display: grid;
@@ -3988,6 +3989,7 @@ header.inside {
   width: 1.1rem;
   fill: currentColor;
 }
+.proLinks #overhead:hover [data-icon='play'],
 .proLinks [data-match]:hover [data-icon='play'] {
   background: var(--lime);
   color: var(--pine);
@@ -4019,6 +4021,38 @@ header.inside {
   aspect-ratio: 9/16;
   max-width: 36vh;
   margin: 0 auto;
+}
+.gamePlayer video {
+  display: block;
+  width: 100%;
+  max-height: 52vh;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: #04140f;
+}
+.speedControl {
+  display: flex;
+  gap: 0.55rem;
+  margin: 1rem 0;
+}
+.speedControl button {
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--pine);
+  border-radius: var(--edge);
+  font-weight: 700;
+}
+.speedControl [aria-pressed='true'] {
+  background: var(--pine);
+  color: white;
+}
+.clipError:empty {
+  display: none;
+}
+#content .videoCredit {
+  font-size: 0.87rem;
+  line-height: 1.53;
 }
 @media (max-width: 875px) {
   .journal,
@@ -4056,6 +4090,7 @@ header.inside {
   #postChoices small {
     font-size: 0.67rem;
   }
+  .proLinks #overhead,
   .proLinks [data-match] {
     gap: 0.68rem;
   }

@@ -37,4 +37,6 @@ Im [Bautagebuch](https://floriangloebl.github.io/w1-padel-web/geschichte.html#ba
 
 Der [18-Sekunden-Film](https://floriangloebl.github.io/w1-padel-web/index.html#film) setzt zwei echte Aufnahmen von **Khezez** mit eigenem Schnitt und animierten W1-Titeln zusammen. Das [Training](https://www.pexels.com/video/young-man-playing-padel-tennis-outdoors-34445213/) läuft sechs Sekunden und das [Spiel im Abendlicht](https://www.pexels.com/video/young-adult-playing-padel-tennis-in-sunlit-court-34445207/) zwölf Sekunden. Beide Clips stammen von anderen Plätzen. [Pexels-Lizenz](https://www.pexels.com/license/)
 
+Das [Doppel von oben](https://www.pexels.com/video/aerial-view-of-padel-court-match-in-play-32210388/) von Gianluca Guidi zeigt ein Spiel auf einem anderen Platz und lässt sich mit halber Geschwindigkeit wiedergeben. Die Wiedergabe erfolgt direkt im Browser über Pexels.
+
 Die [Turnierszenen](https://floriangloebl.github.io/w1-padel-web/padel.html#spielvideos) stammen vom offiziellen Kanal von Premier Padel. Die [Matchbälle der Saison 2024](https://www.youtube.com/watch?v=PpfnHeXkWOQ) und die [Punkte beim Italy Major 2025](https://www.youtube.com/watch?v=4E1ifiVsSg4) laufen im YouTube-Player. Die Webseite lädt externe Medien erst auf Wunsch. Ohne Internet bleiben Kalender, Regeln und Doppelplaner in der lokalen HTML-Fassung nutzbar.
