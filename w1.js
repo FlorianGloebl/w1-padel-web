@@ -739,10 +739,18 @@ function initMedia({ $, all, icon, modal, dialog }) {
   // Lokale Dateien haben keinen HTTP-Referrer für den YouTube-Player.
   if (/^https?:$/.test(location.protocol)) {
     for (const link of all('a[data-match]')) {
-      link.onclick = (event) => {
-        if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.button > 0) return
-        event.preventDefault()
-        const title = link.querySelector('strong').textContent
+      const title = link.querySelector('strong').textContent
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.dataset.match = link.dataset.match
+      button.setAttribute('aria-haspopup', 'dialog')
+      button.setAttribute('aria-label', title + ' · Video abspielen')
+      button.append(...link.childNodes)
+      const action = button.querySelector('i')
+      action.textContent = 'Abspielen'
+      action.removeAttribute('data-icon')
+      link.replaceWith(button)
+      button.onclick = () => {
         modal(
           title,
           '<div class="gamePlayer"></div><p class="videoCredit">Original von Premier Padel · </p>',
@@ -750,15 +758,16 @@ function initMedia({ $, all, icon, modal, dialog }) {
         )
         const player = frame(
           title + ' · Premier Padel',
-          'https://www.youtube-nocookie.com/embed/' + link.dataset.match + '?playsinline=1&rel=0&autoplay=1',
+          'https://www.youtube-nocookie.com/embed/' +
+            button.dataset.match +
+            '?playsinline=1&rel=0&autoplay=1',
         )
         if (link.hasAttribute('data-portrait')) player.classList.add('portrait')
         $('.gamePlayer').append(player)
-        const fallback = link.cloneNode(false)
-        fallback.removeAttribute('data-match')
-        fallback.textContent = 'Auf YouTube öffnen'
-        fallback.className = 'under'
-        $('.videoCredit').append(fallback)
+        link.removeAttribute('data-match')
+        link.textContent = 'Auf YouTube öffnen'
+        link.className = 'under'
+        $('.videoCredit').append(link)
       }
     }
   }
