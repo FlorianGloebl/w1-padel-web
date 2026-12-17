@@ -742,26 +742,46 @@ function initMedia({ $, all, icon, modal, dialog }) {
       'Das Doppel von oben',
       `
       <div class="gamePlayer">
-        <video playsinline muted controls aria-label="Padelmatch aus der Vogelperspektive"></video>
+        <video playsinline muted controls loop aria-label="Padelmatch aus der Vogelperspektive, wiederholt sich"></video>
         <div class="speedControl" role="group" aria-label="Wiedergabegeschwindigkeit">
           <button data-speed="1" aria-pressed="true">Normal</button>
           <button data-speed="0.5" aria-pressed="false">Zeitlupe · 0,5×</button>
+          <span class="rateLabel" role="status">Normaltempo</span>
         </div>
         <p class="clipError" role="status"></p>
-        <p class="videoCredit">Aufnahme von Gianluca Guidi auf einem anderen Court · <a class="under" href="https://www.pexels.com/video/aerial-view-of-padel-court-match-in-play-32210388/" target="_blank" rel="noopener noreferrer">Original auf Pexels</a></p>
+        <p class="videoCredit">Die Szene wiederholt sich zum Üben. Aufnahme von Gianluca Guidi auf einem anderen Court · <a class="under" href="https://www.pexels.com/video/aerial-view-of-padel-court-match-in-play-32210388/" target="_blank" rel="noopener noreferrer">Original auf Pexels</a></p>
       </div>`,
       true,
     )
     const film = $('.gamePlayer video')
     const error = $('.clipError')
+    const indicator = $('.rateLabel')
     const speeds = all('[data-speed]')
-    for (const speed of speeds)
-      speed.onclick = () => {
-        film.playbackRate = Number(speed.dataset.speed)
-      }
-    film.onratechange = () => {
+    function syncSpeed() {
       for (const speed of speeds)
         speed.setAttribute('aria-pressed', Number(speed.dataset.speed) === film.playbackRate)
+      indicator.textContent =
+        film.playbackRate === 0.5
+          ? 'Zeitlupe aktiv'
+          : film.playbackRate === 1
+            ? 'Normaltempo'
+            : film.playbackRate.toLocaleString('de-DE') + '×'
+    }
+    function playClip() {
+      if (film.ended || film.currentTime >= film.duration - 0.05) film.currentTime = 0
+      film.play().catch(() => {
+        if (!film.error && film.isConnected) error.textContent = 'Tippe im Video auf Wiedergabe.'
+      })
+    }
+    film.onratechange = syncSpeed
+    for (const speed of speeds) {
+      speed.onclick = () => {
+        const rate = Number(speed.dataset.speed)
+        film.defaultPlaybackRate = rate
+        film.playbackRate = rate
+        syncSpeed()
+        if (film.ended || film.paused) playClip()
+      }
     }
     film.onerror = () => {
       error.textContent = 'Das Video konnte nicht laden. Öffne das Original auf Pexels.'
@@ -771,12 +791,11 @@ function initMedia({ $, all, icon, modal, dialog }) {
     }
     film.muted = true
     film.src = 'https://videos.pexels.com/video-files/32210388/13737627_2560_1440_24fps.mp4'
-    film.play().catch(() => {
-      if (!film.error) error.textContent = 'Tippe im Video auf Wiedergabe.'
-    })
+    playClip()
     dialog.addEventListener(
       'close',
       () => {
+        film.loop = false
         film.pause()
         film.removeAttribute('src')
       },
